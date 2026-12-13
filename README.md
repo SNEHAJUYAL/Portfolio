@@ -1,73 +1,42 @@
-# React + TypeScript + Vite
+# Sneha's Scrapbook: Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live site: https://sneha-juyal.pages.dev**
 
-Currently, two official plugins are available:
+The portfolio of **Sneha Juyal**: B.Tech ECE (Minor: Machine Learning & Data Analytics) at MSIT, GGSIPU, Delhi, with a 9.01 CGPA, graduating in 2027. It's designed as a scrapbook, with taped notes, pinned cards and lined paper.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What's inside
 
-## React Compiler
+| Volume | What you'll find |
+| --- | --- |
+| **Vol. 1: Work** | Three project case studies (credit-card fraud risk, Smart Log Analyzer, healthcare intelligence), a live fraud cost explorer, internships at Crazibrain Solutions and Delhi Police NCFL, skills, certifications, current case studies, and a contact form |
+| **Vol. 2: Beyond** | Leadership (IEEE MSIT Vice Chairperson, placements, HackAVENSIS, IIC), values, a photo galaxy and an original song, *Beyond the Numbers* |
+| **Vol. 3: Games** | Small browser games: Data Crush, 2048, Memory Match and Keyboard Sprint |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Also on the site: Pingu, a pettable penguin who reacts as you scroll, and a downloadable one-page résumé.
 
-## Expanding the ESLint configuration
+## Built with
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+React 19, TypeScript, Vite, Tailwind CSS, Recharts and lucide-react. It's hosted on Cloudflare Pages and tested with Playwright and axe for accessibility.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Run it locally
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run test:e2e` | Run the 76 Playwright tests on desktop and mobile Chrome |
+| `npm run deploy` | Build and publish to Cloudflare Pages |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+To edit the site's content (projects, jobs, skills, leadership, certificates and photos), change **`src/data/profile.ts`**. The section components only handle layout.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+For optional settings (Google Analytics, a contact-form key and a booking link), see `.env.example`. More detail is in `DEPLOY.md`, `LOOKER_STUDIO.md` and `PORTFOLIO_GUIDE.md`.
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/sneha-juyal) · [GitHub](https://github.com/SNEHAJUYAL) · snehajuyal20@gmail.com
+
+The code is under the Apache 2.0 license. Photos, certificates, the song and the résumé are personal content and are not covered by it.
