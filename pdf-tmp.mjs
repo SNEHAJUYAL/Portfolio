@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: Math.round((210 - 26) * 96 / 25.4), height: 1200 } });
+await p.emulateMedia({ media: 'print' });
+await p.goto(pathToFileURL(process.cwd() + '/resume/resume.html').href, { waitUntil: 'networkidle' });
+await p.evaluate(() => document.fonts.ready);
+const fontOk = await p.evaluate(() => document.fonts.check('12px "CMU Serif"'));
+console.log('CMU loaded', fontOk, 'content px', await p.evaluate(() => document.body.scrollHeight), 'page px', Math.round((297 - 21) * 96 / 25.4));
+await p.pdf({ path: 'resume/Sneha_Juyal_Resume.pdf', format: 'A4', printBackground: true, preferCSSPageSize: true });
+await b.close();

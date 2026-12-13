@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+*.tsbuildinfo
+.claude
+
+tests/.output
+playwright-report
+.env.local
+.env.*.local
+
+# never publish: originals with real names/signatures, local caches
+unused-assets
+.wrangler
