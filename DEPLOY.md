@@ -32,4 +32,3 @@ update `og:url`, `og:image` and `canonical` in `index.html` to the new domain an
 ## Analytics
 Set `VITE_GA_ID` in `.env.production.local`, then `npm run deploy`. See `LOOKER_STUDIO.md`.
 
-_(`.github/workflows/deploy.yml` is an alternative GitHub Pages pipeline; it is unused while the site is on Cloudflare.)_
